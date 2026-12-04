@@ -47,6 +47,21 @@ Or with VS Code's **Live Server** extension: right-click `index.html` → "Open 
 
 ---
 
+## 🚀 Deploy to Vercel with GitHub Actions
+
+The workflow at `.github/workflows/deploy.yml` deploys the static site to Vercel whenever you push to `main`. You can also start a deployment from the **Actions** tab with **Run workflow**.
+
+1. Create a Vercel project for this repository.
+2. In your GitHub repository, add these Actions repository secrets under **Settings → Secrets and variables → Actions**:
+   - `VERCEL_TOKEN` — a Vercel access token
+   - `VERCEL_ORG_ID` — your Vercel team/account ID
+   - `VERCEL_PROJECT_ID` — the project's ID
+3. Push a commit to `main`, or run the workflow manually.
+
+This YAML file is a GitHub Actions deployment workflow; Vercel project configuration itself uses `vercel.json`, not YAML. This static site needs no build step.
+
+---
+
 ## 🗺️ Student Journey
 
 ```
