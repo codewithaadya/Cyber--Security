@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - Admin - CyberLearn</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="admin-body">
+        <div class="admin-sidebar-overlay" id="adminOverlay"></div>
+        <aside class="admin-sidebar" id="adminSidebar"></aside>
+        <button class="admin-mobile-toggle" id="adminMobileToggle">☰</button>
+        <div class="admin-topbar" id="adminTopbar"></div>
+        <main class="admin-main" id="adminMain"></main>
+    </div>
+
+    <!-- Student detail modal -->
+    <div class="admin-modal-overlay" id="studentModal">
+        <div class="admin-modal" id="studentModalContent"></div>
+    </div>
+
+    <script src="data/levels.js"></script>
+    <script src="data/questions.js"></script>
+    <script src="data/resources.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        seedAdminAndDemoData();
+        document.addEventListener("DOMContentLoaded", () => {
+            const admin = requireAdmin();
+            if (!admin) return;
+            buildAdminSidebar("students");
+            setupAdminMobile();
+            renderAdminStudents();
+        });
+    </script>
+</body>
+</html>

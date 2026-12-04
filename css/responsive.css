@@ -1,0 +1,267 @@
+/* ============================================
+   CYBER LEARNING PLATFORM - RESPONSIVE STYLES
+   ============================================ */
+
+/* ============ LARGE TABLETS & SMALL LAPTOPS ============ */
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-page-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* ============ TABLETS ============ */
+@media (max-width: 768px) {
+  /* Navbar */
+  .navbar {
+    padding: 0 1rem;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--primary-dark);
+    padding: 1rem;
+    box-shadow: var(--shadow);
+    gap: 0.5rem;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 0.5rem;
+    display: block;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .nav-auth {
+    display: none;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 3rem 1rem;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  /* Auth */
+  .auth-sidebar {
+    display: none;
+  }
+
+  .auth-main {
+    padding: 1.5rem;
+  }
+
+  /* Dashboard */
+  .sidebar {
+    display: none;
+    position: fixed;
+    z-index: 300;
+    width: 260px;
+  }
+
+  .sidebar.show {
+    display: flex;
+  }
+
+  .main-content {
+    padding: 1.5rem;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 250;
+    display: none;
+  }
+
+  .sidebar-overlay.show {
+    display: block;
+  }
+
+  .welcome-banner {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .welcome-banner .emoji {
+    font-size: 2.5rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .mobile-sidebar-toggle {
+    display: flex;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Learning */
+  .topic-detail-content {
+    padding: 1.5rem;
+  }
+
+  .level-actions {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .level-actions .btn {
+    width: 100%;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .assessment-nav {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+}
+
+/* ============ MOBILE ============ */
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar {
+    padding: 0 0.8rem;
+  }
+
+  .nav-brand {
+    font-size: 1rem;
+  }
+
+  .section {
+    padding: 2.5rem 1rem;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .hero p {
+    font-size: 0.9rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .main-content {
+    padding: 1rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .topic-detail-content {
+    padding: 1rem;
+  }
+
+  .key-concepts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .assessment-container {
+    padding: 0;
+  }
+
+  .question-card {
+    padding: 1.2rem;
+  }
+
+  .answer-option {
+    padding: 0.8rem;
+  }
+
+  .result-card {
+    padding: 2rem 1rem;
+  }
+
+  .result-actions {
+    flex-direction: column;
+  }
+
+  .result-actions .btn {
+    width: 100%;
+  }
+
+  .level-progress-name {
+    min-width: 120px;
+    font-size: 0.8rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .activity-date {
+    min-width: 60px;
+  }
+
+  .profile-header {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* ============ DESKTOP-ONLY ELEMENTS ============ */
+.mobile-sidebar-toggle {
+  display: none;
+  background: var(--card-bg);
+  color: var(--text-light);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .mobile-sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+}

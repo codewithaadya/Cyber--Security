@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - CyberLearn</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="admin-login-body">
+        <div class="admin-login-sidebar">
+            <div class="admin-badge">🔒 Admin Portal</div>
+            <h1>🛡️ Cyber<span style="color:#e74c3c;">Learn</span></h1>
+            <div class="admin-title">Administration Panel</div>
+            <p>Monitor student progress, manage content, and view analytics for the Cybersecurity Learning Platform.</p>
+        </div>
+        <div class="admin-login-main">
+            <div class="admin-login-card">
+                <h2>Admin Login</h2>
+                <form id="adminLoginForm" novalidate>
+                    <div class="form-group" id="emailGroup">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="admin@example.com">
+                        <div class="form-error">Please enter your admin email.</div>
+                    </div>
+                    <div class="form-group" id="passwordGroup">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Enter password">
+                        <div class="form-error">Please enter your password.</div>
+                    </div>
+                    <div class="form-group" id="generalErrorGroup" style="display:none;">
+                        <div style="color:var(--danger); font-size:0.9rem; background:rgba(231,76,60,0.1); padding:0.8rem; border-radius:8px; border:1px solid rgba(231,76,60,0.3);" id="generalError"></div>
+                    </div>
+                    <button type="submit" class="btn btn-block" style="background:#e74c3c; color:#fff; padding:0.8rem; font-weight:700;">Login</button>
+                </form>
+                <div style="text-align:center; margin-top:1.5rem;">
+                    <a href="login.html" style="color:var(--text-muted); font-size:0.85rem;">← Back to Student Login</a>
+                </div>
+                <div class="auth-note">
+                    ⚠️ This is an educational prototype. Admin credentials: <br><strong>admin@example.com / admin123</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data/levels.js"></script>
+    <script src="data/questions.js"></script>
+    <script src="data/resources.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        /* Seed data if not already */
+        seedAdminAndDemoData();
+
+        if (isAdminLoggedIn()) {
+            window.location.href = "admin-dashboard.html";
+        }
+
+        document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            document.getElementById("generalErrorGroup").style.display = "none";
+            let valid = true;
+            document.getElementById("emailGroup").classList.remove("has-error");
+            document.getElementById("passwordGroup").classList.remove("has-error");
+
+            if (!email) { document.getElementById("emailGroup").classList.add("has-error"); valid = false; }
+            if (!password) { document.getElementById("passwordGroup").classList.add("has-error"); valid = false; }
+            if (!valid) return;
+
+            const user = getUserByEmail(email);
+            if (!user || user.role !== "admin") {
+                document.getElementById("generalError").textContent = "Invalid credentials or unauthorized access.";
+                document.getElementById("generalErrorGroup").style.display = "block";
+                return;
+            }
+            const passwordHash = simpleHash(password);
+            if (user.passwordHash !== passwordHash) {
+                document.getElementById("generalError").textContent = "Invalid email or password.";
+                document.getElementById("generalErrorGroup").style.display = "block";
+                return;
+            }
+
+            user.lastLogin = new Date().toISOString();
+            updateUser(user);
+            saveAdminSession(email);
+            window.location.href = "admin-dashboard.html";
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CyberLearn</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="auth-body">
+        <div class="auth-sidebar">
+            <h1>Welcome Back to <span class="gradient-text">CyberLearn</span></h1>
+            <p>Continue your cybersecurity learning journey. Log in to access your dashboard, track progress, and unlock new levels.</p>
+        </div>
+        <div class="auth-main">
+            <div class="auth-card">
+                <h2>Login to Your Account</h2>
+                <form id="loginForm" novalidate>
+                    <div class="form-group" id="emailGroup">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="you@example.com">
+                        <div class="form-error" id="emailError">Please enter a valid email.</div>
+                    </div>
+                    <div class="form-group" id="passwordGroup">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Enter your password">
+                        <div class="form-error" id="passwordError">Please enter your password.</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="flex align-center gap-3" style="gap:8px; cursor:pointer;">
+                            <input type="checkbox" id="rememberMe" style="width:16px;height:16px;accent-color:var(--accent);">
+                            <span style="color:var(--text-muted); font-size:0.9rem;">Remember me</span>
+                        </label>
+                    </div>
+                    <div class="form-group" id="generalErrorGroup" style="display:none;">
+                        <div style="color:var(--danger); font-size:0.9rem; background:rgba(231,76,60,0.1); padding:0.8rem; border-radius:8px; border:1px solid rgba(231,76,60,0.3);" id="generalError"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" style="padding:0.8rem;">Login</button>
+                </form>
+                <div class="auth-links">
+                    Don't have an account? <a href="register.html">Register here</a>
+                </div>
+                <div style="text-align:center; margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);">
+                    <a href="admin-login.html" style="color:#e74c3c; font-size:0.85rem; font-weight:600;">🔐 Admin Portal Login</a>
+                </div>
+                <div class="auth-note">
+                    ⚠️ This is an educational prototype with no server or database. Authentication is simulated and stored in your browser's LocalStorage. Do not use real sensitive credentials.<br><br>
+                    <strong>Admin credentials:</strong> admin@example.com / admin123
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data/levels.js"></script>
+    <script src="data/questions.js"></script>
+    <script src="data/resources.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        redirectIfLoggedIn();
+
+        document.getElementById("loginForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const rememberMe = document.getElementById("rememberMe").checked;
+
+            document.getElementById("generalErrorGroup").style.display = "none";
+            let valid = true;
+
+            document.getElementById("emailGroup").classList.remove("has-error");
+            document.getElementById("passwordGroup").classList.remove("has-error");
+            if (!email) { document.getElementById("emailGroup").classList.add("has-error"); valid = false; }
+            if (!password) { document.getElementById("passwordGroup").classList.add("has-error"); valid = false; }
+
+            if (!valid) return;
+
+            const result = handleLogin(email, password, rememberMe);
+            if (!result.success) {
+                document.getElementById("generalError").textContent = result.error;
+                document.getElementById("generalErrorGroup").style.display = "block";
+                return;
+            }
+
+            addActivity(result.user.email, "Logged into the platform", "login");
+            const profile = getProfile(result.user.email);
+            showToast("Login successful! Welcome back.", "success");
+            setTimeout(() => {
+                if (result.user.role === "admin") {
+                    window.location.href = "admin-dashboard.html";
+                } else {
+                    window.location.href = "dashboard.html";
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>

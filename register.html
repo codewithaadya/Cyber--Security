@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - CyberLearn</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="auth-body">
+        <div class="auth-sidebar">
+            <h1>Join <span class="gradient-text">CyberLearn</span></h1>
+            <p>Create your free account and start your structured cybersecurity learning journey today.</p>
+        </div>
+        <div class="auth-main">
+            <div class="auth-card">
+                <h2>Create Your Account</h2>
+                <form id="registerForm" novalidate>
+                    <div class="form-group" id="nameGroup">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="Your full name">
+                        <div class="form-error" id="nameError">Please enter your full name.</div>
+                    </div>
+                    <div class="form-group" id="emailGroup">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="you@example.com">
+                        <div class="form-error" id="emailError">Please enter a valid email address.</div>
+                    </div>
+                    <div class="form-group" id="passwordGroup">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="At least 6 characters">
+                        <div class="form-error" id="passwordError">Password must be at least 6 characters.</div>
+                    </div>
+                    <div class="form-group" id="confirmGroup">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter your password">
+                        <div class="form-error" id="confirmError">Passwords do not match.</div>
+                    </div>
+                    <div class="form-group" id="generalErrorGroup" style="display:none;">
+                        <div style="color:var(--danger); font-size:0.9rem; background:rgba(231,76,60,0.1); padding:0.8rem; border-radius:8px; border:1px solid rgba(231,76,60,0.3);" id="generalError"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" style="padding:0.8rem;">Create Account</button>
+                </form>
+                <div class="auth-links">
+                    Already have an account? <a href="login.html">Login here</a>
+                </div>
+                <div style="text-align:center; margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);">
+                    <a href="admin-login.html" style="color:#e74c3c; font-size:0.85rem; font-weight:600;">🔐 Admin Portal Login</a>
+                </div>
+                <div class="auth-note">
+                    ⚠️ This is an educational prototype with no server or database. Accounts are stored in your browser's LocalStorage. Do not use real sensitive credentials. Passwords are lightly hashed for demonstration only.<br><br>
+                    <strong>Admin credentials:</strong> admin@example.com / admin123
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data/levels.js"></script>
+    <script src="data/questions.js"></script>
+    <script src="data/resources.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        redirectIfLoggedIn();
+
+        document.getElementById("registerForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            document.getElementById("generalErrorGroup").style.display = "none";
+            let valid = true;
+
+            document.querySelectorAll(".form-group").forEach(g => g.classList.remove("has-error"));
+            if (!name) { document.getElementById("nameGroup").classList.add("has-error"); valid = false; }
+            if (!email) { document.getElementById("emailGroup").classList.add("has-error"); valid = false; }
+            else {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) { document.getElementById("emailGroup").classList.add("has-error"); valid = false; }
+            }
+            if (!password || password.length < 6) { document.getElementById("passwordGroup").classList.add("has-error"); valid = false; }
+            if (password !== confirmPassword) { document.getElementById("confirmGroup").classList.add("has-error"); valid = false; }
+
+            if (!valid) return;
+
+            const result = handleRegister(name, email, password, confirmPassword);
+            if (!result.success) {
+                document.getElementById("generalError").textContent = result.error;
+                document.getElementById("generalErrorGroup").style.display = "block";
+                return;
+            }
+
+            const profile = getProfile(email.toLowerCase().trim());
+            profile.dateJoined = profile.dateJoined || new Date().toISOString();
+            saveProfile(email.toLowerCase().trim(), profile);
+
+            addActivity(email.toLowerCase().trim(), "Created a new account", "general");
+
+            showToast("Account created successfully! Please login.", "success");
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
